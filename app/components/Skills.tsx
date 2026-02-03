@@ -2,6 +2,7 @@
 import React from 'react';
 import { portfolioData } from '../data/portfolio';
 import { motion } from 'framer-motion';
+import { SpotlightCard } from './ui/SpotlightCard';
 
 const SkillCard = ({ title, skills, className, index }: { title: string; skills: string[]; className?: string; index: number }) => (
   <motion.div 
@@ -9,24 +10,29 @@ const SkillCard = ({ title, skills, className, index }: { title: string; skills:
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.5, delay: index * 0.1 }}
-    className={`p-6 rounded-2xl bg-zinc-50 border border-zinc-200 dark:bg-zinc-900/50 dark:border-zinc-800 transition-all hover:border-[#059669]/50 hover:shadow-lg hover:shadow-[#059669]/5 ${className}`}
+    className="h-full"
   >
-    <h3 className="text-xl font-semibold mb-4 text-zinc-900 dark:text-zinc-100">{title}</h3>
-    <ul className="space-y-2">
-      {skills.map((skill, idx) => (
-        <li key={idx} className="flex items-center text-zinc-600 dark:text-zinc-400">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#059669] mr-2"></span>
-          {skill}
-        </li>
-      ))}
-    </ul>
+    <SpotlightCard 
+      className={`p-6 h-full rounded-2xl bg-zinc-50 border border-zinc-200 dark:bg-zinc-900/50 dark:border-zinc-800 ${className}`}
+      spotlightColor="rgba(5, 150, 105, 0.2)"
+    >
+      <h3 className="text-xl font-semibold mb-4 text-zinc-900 dark:text-zinc-100 relative z-10">{title}</h3>
+      <ul className="space-y-2 relative z-10">
+        {skills.map((skill, idx) => (
+          <li key={idx} className="flex items-center text-zinc-600 dark:text-zinc-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#059669] mr-2"></span>
+            {skill}
+          </li>
+        ))}
+      </ul>
+    </SpotlightCard>
   </motion.div>
 );
 
 export const Skills = () => {
   return (
     <section className="relative py-20 overflow-hidden">
-      <div className="section-blob bg-[#059669] -bottom-20 -right-20 opacity-10"></div>
+    
       
       <motion.h2 
         initial={{ opacity: 0, y: 20 }}

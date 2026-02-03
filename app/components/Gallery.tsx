@@ -2,6 +2,8 @@
 import React, { useState } from 'react';
 import { portfolioData } from '../data/portfolio';
 import { motion, AnimatePresence } from 'framer-motion';
+import { SpotlightCard } from './ui/SpotlightCard';
+import { StarBorder } from './ui/StarBorder';
 
 type Project = typeof portfolioData.projects[0];
 
@@ -33,12 +35,17 @@ export const Gallery = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: index * 0.1 }}
-            className="p-6 rounded-xl bg-white border border-zinc-200 shadow-sm hover:border-[#d97706]/50 hover:shadow-lg hover:shadow-amber-500/5 transition-all dark:bg-zinc-900 dark:border-zinc-800"
+            className="h-full"
           >
-             <div className="text-sm text-[#d97706] mb-2 uppercase tracking-wider font-semibold">{ach.result}</div>
-            <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-2">{ach.title}</h3>
-            <p className="text-zinc-600 dark:text-zinc-400 text-sm mb-4">{ach.event}</p>
-            <p className="text-zinc-500 text-xs leading-relaxed">{ach.description}</p>
+             <SpotlightCard 
+                className="p-6 h-full rounded-xl bg-white border border-zinc-200 shadow-sm dark:bg-zinc-900 dark:border-zinc-800"
+                spotlightColor="rgba(217, 119, 6, 0.2)"
+             >
+                <div className="text-sm text-[#d97706] mb-2 uppercase tracking-wider font-semibold">{ach.result}</div>
+                <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-2">{ach.title}</h3>
+                <p className="text-zinc-600 dark:text-zinc-400 text-sm mb-4">{ach.event}</p>
+                <p className="text-zinc-500 text-xs leading-relaxed">{ach.description}</p>
+             </SpotlightCard>
           </motion.div>
         ))}
       </div>
@@ -64,25 +71,30 @@ export const Gallery = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: index * 0.1 }}
-            className="group cursor-pointer rounded-xl overflow-hidden border border-zinc-200 bg-white hover:border-[#0284c7]/50 hover:shadow-xl hover:shadow-sky-500/5 transition-all dark:border-zinc-800 dark:bg-zinc-900"
+            className="group cursor-pointer h-full"
           >
-            <div className="aspect-video bg-zinc-100 dark:bg-zinc-800 overflow-hidden relative">
-               <img 
-                 src={project.thumbnail} 
-                 alt={project.title} 
-                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-               />
-               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span className="text-white text-xs font-medium">Click to view details</span>
-               </div>
-            </div>
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-2">
-                 <span className="text-xs font-semibold text-[#0284c7] uppercase tracking-wide">{project.category}</span>
-              </div>
-              <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#0284c7] transition-colors">{project.title}</h3>
-              <p className="mt-2 text-zinc-600 dark:text-zinc-400 text-sm line-clamp-2">{project.description}</p>
-            </div>
+            <SpotlightCard 
+               className="h-full rounded-xl overflow-hidden border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900 p-0"
+               spotlightColor="rgba(2, 132, 199, 0.2)"
+            >
+                <div className="aspect-video bg-zinc-100 dark:bg-zinc-800 overflow-hidden relative">
+                   <img 
+                     src={project.thumbnail} 
+                     alt={project.title} 
+                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                   />
+                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                      <span className="text-white text-xs font-medium">Click to view details</span>
+                   </div>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-2">
+                     <span className="text-xs font-semibold text-[#0284c7] uppercase tracking-wide">{project.category}</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-[#0284c7] transition-colors">{project.title}</h3>
+                  <p className="mt-2 text-zinc-600 dark:text-zinc-400 text-sm line-clamp-2">{project.description}</p>
+                </div>
+            </SpotlightCard>
           </motion.div>
         ))}
       </div>
@@ -147,12 +159,15 @@ export const Gallery = () => {
                   </div>
                   
                   <div className="mt-8 flex justify-end">
-                      <button 
+                      <StarBorder 
+                          as="button"
                           onClick={() => setSelectedProject(null)}
-                          className="px-8 py-3 bg-[#0284c7] text-white rounded-xl hover:bg-sky-700 transition-all shadow-lg shadow-sky-500/20 text-sm font-bold"
+                          className="px-8 py-3"
+                          color="#0ea5e9"
+                          speed="4s"
                       >
                           Close Details
-                      </button>
+                      </StarBorder>
                   </div>
               </div>
             </motion.div>
