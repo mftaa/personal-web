@@ -9,6 +9,19 @@ interface ParticlesProps {
   color?: string;
 }
 
+interface Circle {
+  x: number;
+  y: number;
+  translateX: number;
+  translateY: number;
+  size: number;
+  alpha: number;
+  targetAlpha: number;
+  dx: number;
+  dy: number;
+  magnetism: number;
+}
+
 export const Particles = ({
   className = '',
   quantity = 30,
@@ -19,51 +32,34 @@ export const Particles = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const canvasContainerRef = useRef<HTMLDivElement>(null);
   const context = useRef<CanvasRenderingContext2D | null>(null);
-  const circles = useRef<any[]>([]);
+  const circles = useRef<Circle[]>([]);
   const mouse = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const canvasSize = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
-  const dpr = typeof window !== 'undefined' ? window.devicePixelRatio : 1;
+  const animationFrameRef = useRef<number | null>(null);
 
   useEffect(() => {
-    if (canvasRef.current) {
-      context.current = canvasRef.current.getContext('2d');
-    }
-    initCanvas();
-    animate();
-    window.addEventListener('resize', initCanvas);
+    const canvas = canvasRef.current;
+    const container = canvasContainerRef.current;
+    if (!canvas || !container) return;
 
-    return () => {
-      window.removeEventListener('resize', initCanvas);
-    };
-  }, []);
+    context.current = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
 
-  useEffect(() => {
-    onMouseMove();
-  }, [mouse.current.x, mouse.current.y]);
+    const createCircle = (): Circle => ({
+      x: Math.floor(Math.random() * canvasSize.current.w),
+      y: Math.floor(Math.random() * canvasSize.current.h),
+      translateX: 0,
+      translateY: 0,
+      size: Math.floor(Math.random() * 2) + 0.5,
+      alpha: 0,
+      targetAlpha: parseFloat((Math.random() * 0.6 + 0.1).toFixed(1)),
+      dx: (Math.random() - 0.5) * 0.2,
+      dy: (Math.random() - 0.5) * 0.2,
+      magnetism: 0.1 + Math.random() * 4,
+    });
 
-  const initCanvas = () => {
-    resizeCanvas();
-    drawParticles();
-  };
-
-  const onMouseMove = () => {
-    if (canvasRef.current) {
-      canvasRef.current.addEventListener('mousemove', (e) => {
-        const rect = canvasRef.current!.getBoundingClientRect();
-        const { w, h } = canvasSize.current;
-        const x = e.clientX - rect.left - w / 2;
-        const y = e.clientY - rect.top - h / 2;
-        const inside = x < w / 2 && x > -w / 2 && y < h / 2 && y > -h / 2;
-        if (inside) {
-          mouse.current.x = x;
-          mouse.current.y = y;
-        }
-      });
-    }
-  };
-
-  const resizeCanvas = () => {
-    if (canvasContainerRef.current && canvasRef.current && context.current) {
+    const resizeCanvas = () => {
+      if (!canvasContainerRef.current || !canvasRef.current || !context.current) return;
       circles.current.length = 0;
       canvasSize.current.w = canvasContainerRef.current.offsetWidth;
       canvasSize.current.h = canvasContainerRef.current.offsetHeight;
@@ -71,87 +67,90 @@ export const Particles = ({
       canvasRef.current.height = canvasSize.current.h * dpr;
       canvasRef.current.style.width = `${canvasSize.current.w}px`;
       canvasRef.current.style.height = `${canvasSize.current.h}px`;
-      context.current.scale(dpr, dpr);
-    }
-  };
-
-  const circleParams = (): any => {
-    const x = Math.floor(Math.random() * canvasSize.current.w);
-    const y = Math.floor(Math.random() * canvasSize.current.h);
-    const translateX = 0;
-    const translateY = 0;
-    const size = Math.floor(Math.random() * 2) + 0.1;
-    const alpha = 0;
-    const targetAlpha = parseFloat((Math.random() * 0.6 + 0.1).toFixed(1));
-    const dx = (Math.random() - 0.5) * 0.2;
-    const dy = (Math.random() - 0.5) * 0.2;
-    const magnetism = 0.1 + Math.random() * 4;
-    return {
-      x,
-      y,
-      translateX,
-      translateY,
-      size,
-      alpha,
-      targetAlpha,
-      dx,
-      dy,
-      magnetism,
+      context.current.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-  };
 
-  const drawParticles = () => {
-    circles.current = [];
-    for (let i = 0; i < quantity; i++) {
-      circles.current.push(circleParams());
-    }
-  };
+    const drawParticles = () => {
+      circles.current = [];
+      for (let i = 0; i < quantity; i++) {
+        circles.current.push(createCircle());
+      }
+    };
 
-  const animate = () => {
-    if (context.current && canvasRef.current) {
-      context.current.clearRect(0, 0, canvasSize.current.w, canvasSize.current.h);
-      circles.current.forEach((circle: any, i: number) => {
-        circles.current[i] = updateCircle(circle);
-        drawCircle(circles.current[i]);
-      });
-    }
-    requestAnimationFrame(animate);
-  };
+    const initCanvas = () => {
+      resizeCanvas();
+      drawParticles();
+    };
 
-  const drawCircle = (circle: any) => {
-    if (context.current) {
+    const drawCircle = (circle: Circle) => {
+      if (!context.current) return;
       const { x, y, translateX, translateY, size, alpha } = circle;
       context.current.translate(translateX, translateY);
       context.current.beginPath();
       context.current.arc(x, y, size, 0, 2 * Math.PI);
-      context.current.fillStyle = color; // `rgba(${hexToRgb(color)}, ${alpha})`;
+      context.current.fillStyle = color;
       context.current.globalAlpha = alpha;
       context.current.fill();
       context.current.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-  };
+    };
 
-  const updateCircle = (circle: any) => {
-    if (circle.alpha < circle.targetAlpha) circle.alpha += 0.01;
-    
-    // Movement
-    circle.x += circle.dx;
-    circle.y += circle.dy;
+    const updateCircle = (circle: Circle): Circle => {
+      if (circle.alpha < circle.targetAlpha) {
+        circle.alpha = Math.min(circle.targetAlpha, circle.alpha + 0.01);
+      }
 
-    // Boundary check
-    if(circle.x > canvasSize.current.w || circle.x < 0) circle.dx *= -1;
-    if(circle.y > canvasSize.current.h || circle.y < 0) circle.dy *= -1;
+      circle.x += circle.dx;
+      circle.y += circle.dy;
 
-    // Mouse magnetism
-    const distDx = mouse.current.x - (circle.x - canvasSize.current.w/2); // approximate center offset
-    const distDy = mouse.current.y - (circle.y - canvasSize.current.h/2);
-    // This is a simplified magnetism, for "react bits" style we can just keep it floating
+      if (circle.x > canvasSize.current.w || circle.x < 0) circle.dx *= -1;
+      if (circle.y > canvasSize.current.h || circle.y < 0) circle.dy *= -1;
 
-    return circle;
-  };
+      circle.translateX += (mouse.current.x / (staticity / circle.magnetism) - circle.translateX) / ease;
+      circle.translateY += (mouse.current.y / (staticity / circle.magnetism) - circle.translateY) / ease;
+
+      return circle;
+    };
+
+    const animate = () => {
+      if (context.current && canvasRef.current) {
+        context.current.clearRect(0, 0, canvasSize.current.w, canvasSize.current.h);
+        circles.current.forEach((circle, i) => {
+          circles.current[i] = updateCircle(circle);
+          drawCircle(circles.current[i]);
+        });
+      }
+      animationFrameRef.current = requestAnimationFrame(animate);
+    };
+
+    const handleMouseMove = (e: MouseEvent) => {
+      if (!canvasRef.current) return;
+      const rect = canvasRef.current.getBoundingClientRect();
+      const { w, h } = canvasSize.current;
+      const x = e.clientX - rect.left - w / 2;
+      const y = e.clientY - rect.top - h / 2;
+      const inside = x < w / 2 && x > -w / 2 && y < h / 2 && y > -h / 2;
+      if (inside) {
+        mouse.current.x = x;
+        mouse.current.y = y;
+      }
+    };
+
+    initCanvas();
+    animationFrameRef.current = requestAnimationFrame(animate);
+    window.addEventListener('resize', initCanvas);
+    window.addEventListener('mousemove', handleMouseMove);
+
+    return () => {
+      window.removeEventListener('resize', initCanvas);
+      window.removeEventListener('mousemove', handleMouseMove);
+      if (animationFrameRef.current !== null) {
+        cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
+  }, [quantity, staticity, ease, color]);
 
   return (
-    <div className={`pointer-events-none ${className}`} ref={canvasContainerRef}>
+    <div className={`pointer-events-none ${className}`} ref={canvasContainerRef} aria-hidden="true">
       <canvas ref={canvasRef} />
     </div>
   );

@@ -1,21 +1,18 @@
 'use client';
-import { useRef, useEffect, useState } from 'react';
-import { motion, useInView, useAnimation, Variant } from 'framer-motion';
+import { useRef, useEffect } from 'react';
+import { motion, useInView, useAnimation, type Variants } from 'framer-motion';
 
 interface BlurTextProps {
   text: string;
   className?: string;
-  variant?: {
-    hidden: { filter: string; opacity: number; y: number };
-    visible: { filter: string; opacity: number; y: number };
-  };
+  variant?: Variants;
   duration?: number;
   delay?: number;
   threshold?: number;
   once?: boolean;
 }
 
-const defaultVariants = {
+const defaultVariants: Variants = {
   hidden: { filter: 'blur(10px)', opacity: 0, y: 20 },
   visible: { filter: 'blur(0px)', opacity: 1, y: 0 },
 };
@@ -30,7 +27,7 @@ export const BlurText = ({
   once = true,
 }: BlurTextProps) => {
   const controls = useAnimation();
-  const ref = useRef(null);
+  const ref = useRef<HTMLHeadingElement>(null);
   const inView = useInView(ref, { amount: threshold, once });
 
   useEffect(() => {
@@ -55,7 +52,7 @@ export const BlurText = ({
           {word.split('').map((char, index) => (
             <motion.span
               key={index}
-              variants={variant as any}
+              variants={variant}
               transition={{
                 duration,
                 delay: i * delay + index * 0.05,

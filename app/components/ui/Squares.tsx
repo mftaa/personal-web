@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect } from 'react';
 
 interface SquaresProps {
   direction?: 'diagonal' | 'up' | 'right' | 'down' | 'left';
@@ -19,11 +19,11 @@ export const Squares = ({
   className = '',
 }: SquaresProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const requestRef = useRef<number>(null);
+  const requestRef = useRef<number | null>(null);
   const numSquaresX = useRef<number>(0);
   const numSquaresY = useRef<number>(0);
   const gridOffset = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
-  const [hoveredSquare, setHoveredSquare] = useState<{ x: number; y: number } | null>(null);
+  const hoveredSquareRef = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -47,6 +47,7 @@ export const Squares = ({
 
       const startX = Math.floor(gridOffset.current.x / squareSize);
       const startY = Math.floor(gridOffset.current.y / squareSize);
+      const hoveredSquare = hoveredSquareRef.current;
 
       for (let i = 0; i < numSquaresX.current; i++) {
         for (let j = 0; j < numSquaresY.current; j++) {
@@ -67,7 +68,6 @@ export const Squares = ({
         }
       }
 
-      // Update offset
       switch (direction) {
         case 'right':
           gridOffset.current.x = (gridOffset.current.x - speed + squareSize) % squareSize;
@@ -98,11 +98,11 @@ export const Squares = ({
       const hoveredSquareX = Math.floor((mouseX + gridOffset.current.x) / squareSize);
       const hoveredSquareY = Math.floor((mouseY + gridOffset.current.y) / squareSize);
 
-      setHoveredSquare({ x: hoveredSquareX, y: hoveredSquareY });
+      hoveredSquareRef.current = { x: hoveredSquareX, y: hoveredSquareY };
     };
 
     const handleMouseLeave = () => {
-      setHoveredSquare(null);
+      hoveredSquareRef.current = null;
     };
 
     canvas.addEventListener('mousemove', handleMouseMove);
@@ -111,11 +111,11 @@ export const Squares = ({
 
     return () => {
       window.removeEventListener('resize', resizeCanvas);
-      if (requestRef.current) cancelAnimationFrame(requestRef.current);
+      if (requestRef.current !== null) cancelAnimationFrame(requestRef.current);
       canvas.removeEventListener('mousemove', handleMouseMove);
       canvas.removeEventListener('mouseleave', handleMouseLeave);
     };
-  }, [direction, speed, borderColor, hoverFillColor, hoveredSquare, squareSize]);
+  }, [direction, speed, borderColor, hoverFillColor, squareSize]);
 
   return <canvas ref={canvasRef} className={`w-full h-full border-none block ${className}`} />;
 };

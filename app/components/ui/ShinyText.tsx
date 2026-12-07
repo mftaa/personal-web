@@ -1,5 +1,5 @@
 'use client';
-import { CSSProperties, FC, ReactNode } from 'react';
+import { CSSProperties, FC } from 'react';
 
 interface ShinyTextProps {
   text: string;
@@ -18,13 +18,13 @@ export const ShinyText: FC<ShinyTextProps> = ({
 
   return (
     <div
-      className={`relative inline-block ${className}`}
+      className={`relative inline-block text-transparent bg-clip-text ${className}`}
       style={{
-        backgroundImage: 'linear-gradient(120deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 60%)',
+        backgroundImage:
+          'linear-gradient(120deg, rgba(161, 161, 170, 0.85) 40%, rgba(255, 255, 255, 1) 50%, rgba(161, 161, 170, 0.85) 60%)',
         backgroundSize: '200% 100%',
         WebkitBackgroundClip: 'text',
         backgroundClip: 'text',
-        display: 'inline-block',
         animation: !disabled ? `shine ${animationDuration} linear infinite` : 'none',
       } as CSSProperties}
     >

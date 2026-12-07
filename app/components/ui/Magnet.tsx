@@ -1,5 +1,5 @@
 'use client';
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useSpring, type Transition } from 'framer-motion';
 import React, { useRef } from 'react';
 
 interface MagnetProps {
@@ -7,8 +7,8 @@ interface MagnetProps {
   padding?: number;
   disabled?: boolean;
   magnetStrength?: number;
-  activeTransition?: any;
-  inactiveTransition?: any;
+  activeTransition?: Transition;
+  inactiveTransition?: Transition;
   wrapperClassName?: string;
   innerClassName?: string;
 }
@@ -61,11 +61,9 @@ export const Magnet = ({
       onMouseLeave={handleMouseLeave}
       style={{ x: mouseX, y: mouseY }}
       transition={inactiveTransition}
-      className={`${wrapperClassName}`}
+      className={wrapperClassName}
     >
-       <div className={innerClassName}>
-        {children}
-       </div>
+      <div className={innerClassName}>{children}</div>
     </motion.div>
   );
 };

@@ -1,3 +1,23 @@
+export interface ProjectItem {
+  title: string;
+  category: string;
+  thumbnail: string;
+  tech: string[];
+  role: string;
+  description: string;
+  outcome: string;
+  github?: string;
+  demo?: string;
+}
+
+export interface AchievementItem {
+  title: string;
+  event: string;
+  result: string;
+  description: string;
+  certificate: string;
+}
+
 export const portfolioData = {
   personal: {
     name: "Miftachussurur",
@@ -44,19 +64,19 @@ export const portfolioData = {
     {
       role: "IT Support",
       company: "Soerojo Hospital",
-      period: "Mei – July 2023",
+      period: "May – July 2023",
       description: "Provided technical support and maintenance for hospital IT systems.",
     },
   ],
   organizations: [
     {
-      role: "Chief Dept Maintenance", // Specific role not detailed, inferred from "Leadership" skill
+      role: "Chief Dept Maintenance",
       name: "Polytechnic Computer Club",
       period: "2024/2025",
       description: "Leading the maintenance department and overseeing technical operations.",
     },
     {
-      role: "Research & Development", // Specific role not detailed, inferred from "Leadership" skill
+      role: "Research & Development",
       name: "Polytechnic Computer Club",
       period: "2025/2026",
       description: "Research and Development (R&D) is tasked with carrying out supervision, research, and development to advance and improve human resources and the performance of the Polytechnic Computer Club organization.",
@@ -91,11 +111,11 @@ export const portfolioData = {
       description: "Innovative software development.",
       certificate: "/certificate-placeholder.png"
     },
-  ],
+  ] as AchievementItem[],
   projects: [
     {
       title: "Flutter Weather App",
-      category: "Mobile App, AI & IOt",
+      category: "Mobile App, AI & IoT",
       thumbnail: "/weather.jpg",
       tech: ["Flutter", "Dart", "Weather API", "TensorFlow"],
       role: "Frontend Developer & Team Leader",
@@ -138,6 +158,5 @@ export const portfolioData = {
       description: "Spearheaded the development of a complex academic auditing system (SiAMI) for Polines. Architected the database schema, developed secure backend logic using Laravel, and implemented dynamic reporting interfaces.",
       outcome: "Streamlined institutional audit processes, significantly reducing manual paperwork and improving data accuracy by 95%.",
     },
-    // Add more projects as placeholders
-  ]
+  ] as ProjectItem[],
 };

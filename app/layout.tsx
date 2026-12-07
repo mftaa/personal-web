@@ -13,8 +13,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Miftachussurur Portfolio",
-  description: "Portfolio of Miftachussurur, an Undergraduate Computer Engineering Student passionate about web and mobile development, AI, and IoT.",
+  title: "Miftachussurur — Portfolio",
+  description:
+    "Portfolio of Miftachussurur, an Undergraduate Computer Engineering Technology Student passionate about full-stack web and mobile development, AI, and IoT.",
+  openGraph: {
+    title: "Miftachussurur — Portfolio",
+    description:
+      "Undergraduate Computer Engineering Technology Student focused on full-stack web, mobile development, AI, and IoT.",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Miftachussurur — Portfolio",
+    description:
+      "Undergraduate Computer Engineering Technology Student focused on full-stack web, mobile development, AI, and IoT.",
+  },
 };
 
 export default function RootLayout({

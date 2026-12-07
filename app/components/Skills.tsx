@@ -1,7 +1,6 @@
 'use client';
 import React from 'react';
 import { portfolioData } from '../data/portfolio';
-import { motion } from 'framer-motion';
 import { SpotlightCard } from './ui/SpotlightCard';
 import { LayoutGrid, Smartphone, Cpu, BrainCircuit, Gamepad2, Database, Wrench, Users } from 'lucide-react';
 
@@ -17,12 +16,10 @@ const icons: Record<string, React.ReactNode> = {
 };
 
 const SkillCard = ({ title, skills, className, index }: { title: string; skills: string[]; className?: string; index: number }) => (
-  <motion.div 
-    initial={{ opacity: 0, scale: 0.95, y: 10 }}
-    whileInView={{ opacity: 1, scale: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.4, delay: index * 0.05 }}
-    className={`h-full ${className}`}
+  <div
+    data-aos="fade-up"
+    data-aos-delay={index * 60}
+    className={`h-full ${className ?? ''}`}
   >
     <SpotlightCard 
       className="p-6 md:p-8 h-full rounded-3xl bg-zinc-50 border border-zinc-200 dark:bg-zinc-900/40 dark:border-zinc-800 backdrop-blur-sm shadow-sm hover:shadow-md transition-shadow"
@@ -40,17 +37,14 @@ const SkillCard = ({ title, skills, className, index }: { title: string; skills:
         </div>
       </div>
     </SpotlightCard>
-  </motion.div>
+  </div>
 );
 
 export const Skills = () => {
   return (
     <section className="relative py-20 overflow-hidden">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
+      <div
+        data-aos="fade-up"
         className="mb-12"
       >
         <h2 className="text-3xl md:text-5xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center mb-4 tracking-tight">
@@ -60,7 +54,7 @@ export const Skills = () => {
         <p className="text-zinc-500 dark:text-zinc-400 max-w-2xl text-lg pl-14">
           A comprehensive toolkit I use to build scalable, high-performance applications across web, mobile, and IoT platforms.
         </p>
-      </motion.div>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6 relative z-10 auto-rows-[minmax(200px,auto)]">
         <SkillCard 
@@ -109,7 +103,7 @@ export const Skills = () => {
           index={7} 
           title="Soft Skills" 
           skills={portfolioData.skills.soft} 
-          className="md:col-span-3 md:row-span-1"
+          className="md:col-span-4 md:row-span-1"
         />
       </div>
     </section>

@@ -1,23 +1,24 @@
 'use client';
 import React from 'react';
 
-interface StarBorderProps {
-  as?: React.ElementType;
+type StarBorderProps<T extends React.ElementType = 'button'> = {
+  as?: T;
   className?: string;
   color?: string;
   speed?: string;
   children?: React.ReactNode;
-  [key: string]: any;
-}
+} & Omit<React.ComponentPropsWithoutRef<T>, 'as' | 'className' | 'color' | 'children'>;
 
-export const StarBorder = ({
-  as: Component = 'button',
+export const StarBorder = <T extends React.ElementType = 'button'>({
+  as,
   className = '',
   color = 'white',
   speed = '6s',
   children,
   ...rest
-}: StarBorderProps) => {
+}: StarBorderProps<T>) => {
+  const Component = as || 'button';
+
   return (
     <Component className={`relative inline-block py-[1px] overflow-hidden rounded-[20px] ${className}`} {...rest}>
       <div
@@ -35,9 +36,9 @@ export const StarBorder = ({
         }}
       ></div>
       <div className="relative z-1 border gradient-border bg-gradient-to-b from-black/60 to-black/90 border-white/10 text-white rounded-[20px] h-full w-full">
-         {children}
+        {children}
       </div>
-      
+
       <style jsx>{`
         @keyframes star-movement-bottom {
           0% {
